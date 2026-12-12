@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-034901-8B77-MaximalPlanarDegreeSpreadErrorEventualPeriodicity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each $\\delta\\in\\{3,4,5\\}$ and each $k\\ge 0$, is the error $E_{\\delta,k}(n)=\\mathrm{MP}(n,\\delta,k)-c_{\\delta,k}n$ eventually periodic in the graph order $n$? Does each pair $(\\delta,k)$ admit a natural number $N$ and a positive integer period $p$ such that both values are defined and the following equality holds for every $n\\ge N$?\n$$\nE_{\\delta,k}(n+p)=E_{\\delta,k}(n).\n$$\n\nTheorem 1 gives $E_{\\delta,k}(n)=O(\\sqrt{n})$ for all admissible pairs. For $\\delta=3$ and $k\\ge 8$, Proposition 49 gives $\\mathrm{MP}(n,3,k)=n$ on $4\\le n\\le k+4$ and $\\mathrm{MP}(n,3,k)=n-2$ on $k+5\\le n\\le\\left\\lceil(3k+10)/2\\right\\rceil-1$.",
+          "title": "Eventual periodicity of the degree spread error in maximal planar graphs",
+          "value": "Determines whether the deviation from the linear asymptotic term repeats across sufficiently large graph orders for each minimum degree and window parameter."
+        },
+        "zh": {
+          "statement": "对每个 $\\delta\\in\\{3,4,5\\}$ 和每个 $k\\ge 0$，误差 $E_{\\delta,k}(n)=\\mathrm{MP}(n,\\delta,k)-c_{\\delta,k}n$ 是否关于图的阶 $n$ 最终周期？也就是，对每对 $(\\delta,k)$，是否存在自然数 $N$ 和正整数周期 $p$，使得对每个 $n\\ge N$，两项误差均有定义且满足下式？\n$$\nE_{\\delta,k}(n+p)=E_{\\delta,k}(n).\n$$\n\n定理 1 对每组允许的参数都给出 $E_{\\delta,k}(n)=O(\\sqrt{n})$。当 $\\delta=3$ 且 $k\\ge 8$ 时，命题 49 给出两个区间的精确值。在 $4\\le n\\le k+4$ 时，$\\mathrm{MP}(n,3,k)=n$。在 $k+5\\le n\\le\\left\\lceil(3k+10)/2\\right\\rceil-1$ 时，$\\mathrm{MP}(n,3,k)=n-2$。",
+          "title": "极大平面图度数跨度误差的最终周期性",
+          "value": "判定在每组最小度和窗口参数下，极值偏离线性主项的误差是否在充分大的图阶上重复。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Yair Caro",
+          "Riste Škrekovski",
+          "Christina Zarb"
+        ],
+        "locator": "Problem 51, second question",
+        "path": "README.md",
+        "prior_credit": "Caro, Škrekovski and Zarb established the leading coefficients and the square-root error bound for every admissible pair at sufficiently large orders in Theorem 1. Proposition 49 gives exact values in two finite ranges of orders for minimum degree three and window parameter at least eight.",
+        "revision": "666308cd96abc6f694b3b3c633208eb38584cdc0",
+        "sha256": "efbcf83cd67af5c96528593a646133cb453619da85a7a91f7b3299aab53519c5"
+      },
+      "state": "preparing",
+      "target_digest": "f34326e6afd95f547e9f0edcdd105a5e11cf5c5f12a4c1f7082e2de088f91722"
+    }
+  }
 }

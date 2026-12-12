@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "All graphs are finite and simple. A graph is maximal planar if it is planar and every addition of a missing edge destroys planarity.",
+      "id": "maximal-planar-graphs",
+      "lean_fragment": "def planarSpreadIsPlanar {n : ℕ} (G : SimpleGraph (Fin n)) : Prop :=\n  ∃ (position : Fin n → ℝ × ℝ)\n    (arc : {e : Fin n × Fin n // e.1 < e.2 ∧ G.Adj e.1 e.2} → ℝ → ℝ × ℝ),\n    Function.Injective position ∧\n      (∀ e,\n        ContinuousOn (arc e) (Set.Icc (0 : ℝ) 1) ∧\n        Set.InjOn (arc e) (Set.Icc (0 : ℝ) 1) ∧\n        arc e 0 = position e.val.1 ∧\n        arc e 1 = position e.val.2 ∧\n        (∀ t ∈ Set.Ioo (0 : ℝ) 1, ∀ v, arc e t ≠ position v)) ∧\n      (∀ e f, e ≠ f →\n        Disjoint (arc e '' Set.Ioo (0 : ℝ) 1) (arc f '' Set.Ioo (0 : ℝ) 1))\n\ndef planarSpreadIsMaximalPlanar {n : ℕ} (G : SimpleGraph (Fin n)) : Prop :=\n  planarSpreadIsPlanar G ∧\n    ∀ H : SimpleGraph (Fin n), G ≤ H → planarSpreadIsPlanar H → H = G",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $n_j(G)$ for the number of vertices of degree $j$ in $G$. Set\n$$\n\\mathrm{sp}(G,k)=\\max_{a\\ge 0}\\sum_{j=0}^{k} n_{a+j}(G),\n$$\nwhere $a$ ranges over the natural numbers.",
+      "id": "degree-window",
+      "lean_fragment": "noncomputable def planarSpreadDegree {n : ℕ} (G : SimpleGraph (Fin n))\n    (v : Fin n) : ℕ := by\n  classical\n  exact ((Finset.univ : Finset (Fin n)).filter (G.Adj v)).card\n\nnoncomputable def planarSpreadWindowMaximum {n : ℕ} (G : SimpleGraph (Fin n))\n    (k : ℕ) : ℕ := by\n  -- A window starting at n or above contains no vertex degrees.\n  classical\n  exact (Finset.range n).sup fun a =>\n    ((Finset.univ : Finset (Fin n)).filter fun v =>\n      a ≤ planarSpreadDegree G v ∧ planarSpreadDegree G v ≤ a + k).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each order $n$ admitting a maximal planar graph of minimum degree exactly $\\delta$, let $\\mathrm{MP}(n,\\delta,k)$ be the minimum of $\\mathrm{sp}(G,k)$ over all such graphs on $n$ vertices.",
+      "id": "extremal-value-and-exact-degree",
+      "lean_fragment": "def maximalPlanarSpreadValues (n δ k : ℕ) : Set ℕ :=\n  {s | ∃ G : SimpleGraph (Fin n),\n    planarSpreadIsMaximalPlanar G ∧\n    (∀ v, δ ≤ planarSpreadDegree G v) ∧\n    (∃ v, planarSpreadDegree G v = δ) ∧\n    planarSpreadWindowMaximum G k = s}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nc_{3,k}=\n\\begin{cases}\n\\frac17 & k=0,\\\\\n\\frac14 & k=1,\\\\\n\\frac13 & k=2,\\\\\n\\frac5{12} & k=3,\\\\\n\\frac7{15} & k=4,\\\\\n\\frac{k-2}{k+1} & 5\\le k\\le 8,\\\\\n\\frac{k-4}{k-2} & k\\ge 9.\n\\end{cases}\n$$",
+      "id": "coefficient-degree-three",
+      "lean_fragment": "  | 3, 0 => 1 / 7\n  | 3, 1 => 1 / 4\n  | 3, 2 => 1 / 3\n  | 3, 3 => 5 / 12\n  | 3, 4 => 7 / 15\n  | 3, k =>\n      if k ≤ 8 then ((k : ℚ) - 2) / ((k : ℚ) + 1)\n      else ((k : ℚ) - 4) / ((k : ℚ) - 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nc_{4,k}=\n\\begin{cases}\n\\frac15 & k=0,\\\\\n\\frac13 & k=1,\\\\\n\\frac49 & k=2,\\\\\n\\frac{k-1}{k+1} & k\\ge 3,\n\\end{cases}\n\\qquad\nc_{5,k}=\n\\begin{cases}\n\\frac13 & k=0,\\\\\n\\frac{k}{k+1} & k\\ge 1.\n\\end{cases}\n$$",
+      "id": "coefficients-degrees-four-and-five",
+      "lean_fragment": "  | 4, 0 => 1 / 5\n  | 4, 1 => 1 / 3\n  | 4, 2 => 4 / 9\n  | 4, k => ((k : ℚ) - 1) / ((k : ℚ) + 1)\n  | 5, 0 => 1 / 3\n  | 5, k => (k : ℚ) / ((k : ℚ) + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $\\delta\\in\\{3,4,5\\}$ and each $k\\ge 0$, is the error $E_{\\delta,k}(n)=\\mathrm{MP}(n,\\delta,k)-c_{\\delta,k}n$ eventually periodic in the graph order $n$? Does each pair $(\\delta,k)$ admit a natural number $N$ and a positive integer period $p$ such that both values are defined and the following equality holds for every $n\\ge N$?",
+      "id": "tail-quantifiers",
+      "lean_fragment": "  ∀ δ k : ℕ, (δ = 3 ∨ δ = 4 ∨ δ = 5) →\n    ∃ N p : ℕ, 0 < p ∧ ∀ n : ℕ, N ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does each pair $(\\delta,k)$ admit a natural number $N$ and a positive integer period $p$ such that both values are defined and the following equality holds for every $n\\ge N$?\n$$\nE_{\\delta,k}(n+p)=E_{\\delta,k}(n).\n$$",
+      "id": "attained-minima-and-error-equality",
+      "lean_fragment": "      ∃ s t : ℕ,\n        IsLeast (maximalPlanarSpreadValues n δ k) s ∧\n        IsLeast (maximalPlanarSpreadValues (n + p) δ k) t ∧\n        (t : ℚ) - maximalPlanarSpreadCoefficient δ k * ((n + p : ℕ) : ℚ) =\n          (s : ℚ) - maximalPlanarSpreadCoefficient δ k * (n : ℚ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-666308cd96abc6f694b3b3c633208eb38584cdc0",
+  "reading": {
+    "en": {
+      "contribution": "The proposition gives each parameter pair its own threshold and positive period. The spread minima must be attained at every order on that tail and at the shifted order, with equal signed errors.",
+      "credit": "Yair Caro, Riste Škrekovski and Christina Zarb posed the periodicity question in Problem Fifty-One. Their Theorem One supplies the asymptotic coefficients and error bound, and Proposition Forty-Nine gives exact values in two finite order ranges.",
+      "motivation": "The known linear main term comes with a square-root error bound. The authors ask whether the exact error repeats from some order onward for each minimum degree and window parameter.",
+      "statement": "For each $\\delta\\in\\{3,4,5\\}$ and each $k\\ge 0$, is the error $E_{\\delta,k}(n)=\\mathrm{MP}(n,\\delta,k)-c_{\\delta,k}n$ eventually periodic in the graph order $n$? Does each pair $(\\delta,k)$ admit a natural number $N$ and a positive integer period $p$ such that both values are defined and the following equality holds for every $n\\ge N$?\n$$\nE_{\\delta,k}(n+p)=E_{\\delta,k}(n).\n$$\n\nTheorem 1 gives $E_{\\delta,k}(n)=O(\\sqrt{n})$ for all admissible pairs. For $\\delta=3$ and $k\\ge 8$, Proposition 49 gives $\\mathrm{MP}(n,3,k)=n$ on $4\\le n\\le k+4$ and $\\mathrm{MP}(n,3,k)=n-2$ on $k+5\\le n\\le\\left\\lceil(3k+10)/2\\right\\rceil-1$.",
+      "title": "Eventual periodicity of the degree spread error in maximal planar graphs"
+    },
+    "zh": {
+      "contribution": "命题要求每组参数各自选取一个起始阶和一个正整数周期。在整个尾段内，原阶和移位后的阶都须达到各自的跨度最小值，两项有符号误差须相等。",
+      "credit": "Yair Caro、Riste Škrekovski 和 Christina Zarb 在第五十一题提出周期性问题。他们的定理一给出渐近系数及误差界，命题四十九给出两个有限阶区间的精确值。",
+      "motivation": "已知线性主项及平方根量级的误差界。作者进一步询问，对每组最小度与窗口参数，精确误差是否从某个图阶起按固定周期重复。",
+      "statement": "对每个 $\\delta\\in\\{3,4,5\\}$ 和每个 $k\\ge 0$，误差 $E_{\\delta,k}(n)=\\mathrm{MP}(n,\\delta,k)-c_{\\delta,k}n$ 是否关于图的阶 $n$ 最终周期？也就是，对每对 $(\\delta,k)$，是否存在自然数 $N$ 和正整数周期 $p$，使得对每个 $n\\ge N$，两项误差均有定义且满足下式？\n$$\nE_{\\delta,k}(n+p)=E_{\\delta,k}(n).\n$$\n\n定理 1 对每组允许的参数都给出 $E_{\\delta,k}(n)=O(\\sqrt{n})$。当 $\\delta=3$ 且 $k\\ge 8$ 时，命题 49 给出两个区间的精确值。在 $4\\le n\\le k+4$ 时，$\\mathrm{MP}(n,3,k)=n$。在 $k+5\\le n\\le\\left\\lceil(3k+10)/2\\right\\rceil-1$ 时，$\\mathrm{MP}(n,3,k)=n-2$。",
+      "title": "极大平面图度数跨度误差的最终周期性"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-034901-8B77-MaximalPlanarDegreeSpreadErrorEventualPeriodicity",
+  "review_scope": {
+    "boundary_cases": "The window parameter may be zero and the period starts at one. The degree-three formulas change between eight and nine, and the variable branches for degrees four and five start at three and one.",
+    "correspondence": {
+      "conclusion": "Each pair has a threshold and positive period such that both minima exist and the signed errors are equal at every order on the tail.",
+      "correspondence": "A finite simple graph drawing specifies planarity, counting vertices realizes the sum of degree multiplicities, and membership in each least-value predicate supplies an attaining graph.",
+      "definitions": "Equation One counts the vertices in an inclusive degree window. Section One defines the minimum spread over maximal planar graphs of the fixed order and exact minimum degree. Theorem One and Table Four give the coefficients.",
+      "hypotheses": "The graphs are finite and simple, the exact minimum degree is three, four or five, and the order and window parameter are natural numbers.",
+      "reviewer": "site-review-aPw2AcKl5a8NEhiWstigfNkEyeFj-OxVfmCGhHgr5VU",
+      "scope": "The proposition addresses eventual periodicity for each admissible pair. The preceding boundedness question has a separate permanent identifier.",
+      "source_statement": "The second question in Problem Fifty-One of the first arXiv version asks whether the deviation from the linear main term is eventually periodic in graph order."
+    },
+    "dependencies": "The statement uses Mathlib for finite simple graphs and plane embedding predicates. It fixes the rational coefficients from Theorem One and Table Four.",
+    "domains": "Orders, degrees, window parameters, periods and attained minima are natural numbers. Main-term coefficients and signed errors are rational numbers.",
+    "nonvacuity": "Membership in both least-value predicates requires feasible graphs at both orders for every point on the tail. The exact degree witness excludes an empty graph.",
+    "preparer": "site-publication-666308cd96abc6f694b3b3c633208eb38584cdc0",
+    "reviewer": "site-review-aPw2AcKl5a8NEhiWstigfNkEyeFj-OxVfmCGhHgr5VU",
+    "source_sha256": "efbcf83cd67af5c96528593a646133cb453619da85a7a91f7b3299aab53519c5",
+    "target_digest": "f34326e6afd95f547e9f0edcdd105a5e11cf5c5f12a4c1f7082e2de088f91722"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Yair Caro",
+      "Riste Škrekovski",
+      "Christina Zarb"
+    ],
+    "locator": "Problem 51, second question",
+    "path": "README.md",
+    "prior_credit": "Caro, Škrekovski and Zarb established the leading coefficients and the square-root error bound for every admissible pair at sufficiently large orders in Theorem 1. Proposition 49 gives exact values in two finite ranges of orders for minimum degree three and window parameter at least eight.",
+    "revision": "666308cd96abc6f694b3b3c633208eb38584cdc0",
+    "sha256": "efbcf83cd67af5c96528593a646133cb453619da85a7a91f7b3299aab53519c5"
+  },
+  "source_digest": "efbcf83cd67af5c96528593a646133cb453619da85a7a91f7b3299aab53519c5",
+  "sources": {
+    "README.md": {
+      "sha256": "efbcf83cd67af5c96528593a646133cb453619da85a7a91f7b3299aab53519c5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef planarSpreadIsPlanar {n : ℕ} (G : SimpleGraph (Fin n)) : Prop :=\n  ∃ (position : Fin n → ℝ × ℝ)\n    (arc : {e : Fin n × Fin n // e.1 < e.2 ∧ G.Adj e.1 e.2} → ℝ → ℝ × ℝ),\n    Function.Injective position ∧\n      (∀ e,\n        ContinuousOn (arc e) (Set.Icc (0 : ℝ) 1) ∧\n        Set.InjOn (arc e) (Set.Icc (0 : ℝ) 1) ∧\n        arc e 0 = position e.val.1 ∧\n        arc e 1 = position e.val.2 ∧\n        (∀ t ∈ Set.Ioo (0 : ℝ) 1, ∀ v, arc e t ≠ position v)) ∧\n      (∀ e f, e ≠ f →\n        Disjoint (arc e '' Set.Ioo (0 : ℝ) 1) (arc f '' Set.Ioo (0 : ℝ) 1))\n\ndef planarSpreadIsMaximalPlanar {n : ℕ} (G : SimpleGraph (Fin n)) : Prop :=\n  planarSpreadIsPlanar G ∧\n    ∀ H : SimpleGraph (Fin n), G ≤ H → planarSpreadIsPlanar H → H = G\n\nnoncomputable def planarSpreadDegree {n : ℕ} (G : SimpleGraph (Fin n))\n    (v : Fin n) : ℕ := by\n  classical\n  exact ((Finset.univ : Finset (Fin n)).filter (G.Adj v)).card\n\nnoncomputable def planarSpreadWindowMaximum {n : ℕ} (G : SimpleGraph (Fin n))\n    (k : ℕ) : ℕ := by\n  -- A window starting at n or above contains no vertex degrees.\n  classical\n  exact (Finset.range n).sup fun a =>\n    ((Finset.univ : Finset (Fin n)).filter fun v =>\n      a ≤ planarSpreadDegree G v ∧ planarSpreadDegree G v ≤ a + k).card\n\ndef maximalPlanarSpreadValues (n δ k : ℕ) : Set ℕ :=\n  {s | ∃ G : SimpleGraph (Fin n),\n    planarSpreadIsMaximalPlanar G ∧\n    (∀ v, δ ≤ planarSpreadDegree G v) ∧\n    (∃ v, planarSpreadDegree G v = δ) ∧\n    planarSpreadWindowMaximum G k = s}\n\n-- The source table gives coefficients for minimum degrees 3, 4 and 5.\ndef maximalPlanarSpreadCoefficient (δ k : ℕ) : ℚ :=\n  match δ, k with\n  | 3, 0 => 1 / 7\n  | 3, 1 => 1 / 4\n  | 3, 2 => 1 / 3\n  | 3, 3 => 5 / 12\n  | 3, 4 => 7 / 15\n  | 3, k =>\n      if k ≤ 8 then ((k : ℚ) - 2) / ((k : ℚ) + 1)\n      else ((k : ℚ) - 4) / ((k : ℚ) - 2)\n  | 4, 0 => 1 / 5\n  | 4, 1 => 1 / 3\n  | 4, 2 => 4 / 9\n  | 4, k => ((k : ℚ) - 1) / ((k : ℚ) + 1)\n  | 5, 0 => 1 / 3\n  | 5, k => (k : ℚ) / ((k : ℚ) + 1)\n  | _, _ => 0\n\ndef wishpool_target_prop : Prop :=\n  ∀ δ k : ℕ, (δ = 3 ∨ δ = 4 ∨ δ = 5) →\n    ∃ N p : ℕ, 0 < p ∧ ∀ n : ℕ, N ≤ n →\n      ∃ s t : ℕ,\n        IsLeast (maximalPlanarSpreadValues n δ k) s ∧\n        IsLeast (maximalPlanarSpreadValues (n + p) δ k) t ∧\n        (t : ℚ) - maximalPlanarSpreadCoefficient δ k * ((n + p : ℕ) : ℚ) =\n          (s : ℚ) - maximalPlanarSpreadCoefficient δ k * (n : ℚ)\n",
+    "state": "preparing",
+    "target_digest": "f34326e6afd95f547e9f0edcdd105a5e11cf5c5f12a4c1f7082e2de088f91722"
+  },
+  "target_id": "proposition"
+}

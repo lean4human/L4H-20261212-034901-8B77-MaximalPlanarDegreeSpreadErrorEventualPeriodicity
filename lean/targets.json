@@ -24,6 +24,30 @@
           "value": "判定在每组最小度和窗口参数下，极值偏离线性主项的误差是否在充分大的图阶上重复。"
         }
       },
+      "review": {
+        "boundary_cases": "The window parameter may be zero and the period starts at one. The degree-three formulas change between eight and nine, and the variable branches for degrees four and five start at three and one.",
+        "correspondence": {
+          "conclusion": "Each pair has a threshold and positive period such that both minima exist and the signed errors are equal at every order on the tail.",
+          "correspondence": "A finite simple graph drawing specifies planarity, counting vertices realizes the sum of degree multiplicities, and membership in each least-value predicate supplies an attaining graph.",
+          "definitions": "Equation One counts the vertices in an inclusive degree window. Section One defines the minimum spread over maximal planar graphs of the fixed order and exact minimum degree. Theorem One and Table Four give the coefficients.",
+          "hypotheses": "The graphs are finite and simple, the exact minimum degree is three, four or five, and the order and window parameter are natural numbers.",
+          "reviewer": "site-review-aPw2AcKl5a8NEhiWstigfNkEyeFj-OxVfmCGhHgr5VU",
+          "scope": "The proposition addresses eventual periodicity for each admissible pair. The preceding boundedness question has a separate permanent identifier.",
+          "source_statement": "The second question in Problem Fifty-One of the first arXiv version asks whether the deviation from the linear main term is eventually periodic in graph order."
+        },
+        "dependencies": "The statement uses Mathlib for finite simple graphs and plane embedding predicates. It fixes the rational coefficients from Theorem One and Table Four.",
+        "domains": "Orders, degrees, window parameters, periods and attained minima are natural numbers. Main-term coefficients and signed errors are rational numbers.",
+        "evidence": {
+          "audit_sha256": "f66a4b731a54756053ae6dafb59c660e8649e0672af2dd2576826121358746b0",
+          "owner_pull_request": 1,
+          "proposal_sha256": "91626ab76af9e200e54c2950a8ee19982bf3e258b0d2262ddbfb90541c93bccc"
+        },
+        "nonvacuity": "Membership in both least-value predicates requires feasible graphs at both orders for every point on the tail. The exact degree witness excludes an empty graph.",
+        "preparer": "site-publication-666308cd96abc6f694b3b3c633208eb38584cdc0",
+        "reviewer": "site-review-aPw2AcKl5a8NEhiWstigfNkEyeFj-OxVfmCGhHgr5VU",
+        "source_sha256": "efbcf83cd67af5c96528593a646133cb453619da85a7a91f7b3299aab53519c5",
+        "target_digest": "f34326e6afd95f547e9f0edcdd105a5e11cf5c5f12a4c1f7082e2de088f91722"
+      },
       "source": {
         "authors": [
           "Yair Caro",
@@ -36,7 +60,7 @@
         "revision": "666308cd96abc6f694b3b3c633208eb38584cdc0",
         "sha256": "efbcf83cd67af5c96528593a646133cb453619da85a7a91f7b3299aab53519c5"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f34326e6afd95f547e9f0edcdd105a5e11cf5c5f12a4c1f7082e2de088f91722"
     }
   }

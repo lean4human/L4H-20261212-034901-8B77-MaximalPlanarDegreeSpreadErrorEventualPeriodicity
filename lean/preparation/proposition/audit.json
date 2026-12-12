@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Ordering the endpoints indexes each undirected edge once. Incident edges can meet at their common endpoint.",
+      "clause": "maximal-planar-graphs",
+      "conclusion": "A planar graph is maximal exactly when any planar supergraph on those vertices equals it.",
+      "definitions": "Distinct vertex positions and injective continuous edge arcs give a plane drawing. Interiors avoid all vertices and other edge interiors.",
+      "dependencies": "The definition uses finite simple graphs, real plane coordinates, continuity and disjointness.",
+      "hypotheses": "The order fixes the vertex type to Fin n and SimpleGraph imposes undirected edges without loops or multiplicities.",
+      "nonvacuity": "The planar drawing itself must exist, and membership later requires a vertex attaining the exact minimum degree.",
+      "quantifiers": "The embedding is existential for each graph, and maximality ranges over all planar supergraphs on the same vertex set.",
+      "scope_and_credit": "This is the maximal planar class of Caro, Škrekovski and Zarb in Section One, paragraph eight.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A start at or above the graph order contributes zero because every degree is strictly below the order.",
+      "clause": "degree-window",
+      "conclusion": "The resulting natural number is the largest count in any block of consecutive degrees of the prescribed width.",
+      "definitions": "Summing degree multiplicities equals counting vertices whose degrees lie between the inclusive bounds.",
+      "dependencies": "The definition uses a filtered neighbor count and a finite natural supremum of the window counts.",
+      "hypotheses": "The vertex set is finite, the window starts at a natural number, and its parameter may be zero.",
+      "nonvacuity": "The exact minimum-degree class requires a vertex, so its graphs give a nonempty finite range of starting degrees.",
+      "quantifiers": "For each graph and window parameter, the count ranges over its vertices and the maximum ranges over all starting degrees.",
+      "scope_and_credit": "Equation One of the original paper defines this window. A zero parameter gives the repetition number.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty feasible graph class gives an empty value set. The degree witness excludes the graph on zero vertices.",
+      "clause": "extremal-value-and-exact-degree",
+      "conclusion": "The value set is the domain of each least-value requirement, making the extremum a minimum over the stipulated graph class.",
+      "definitions": "The value set consists of the window maxima realized by maximal planar graphs of the stated order and exact minimum degree.",
+      "dependencies": "The value set depends on the planar class, vertex degree and inclusive window maximum definitions.",
+      "hypotheses": "Every vertex has degree at least the prescribed degree and some vertex has exactly that degree.",
+      "nonvacuity": "Every member of the value set has a witnessing graph, so the least-value requirements enforce attained minima.",
+      "quantifiers": "For each fixed order and pair, membership quantifies over a graph on those vertices and tests the degrees of its vertices.",
+      "scope_and_credit": "Section One, paragraph ten of the original paper defines this minimum with exact minimum degree.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Eight uses the formula for five through eight, and nine starts the final formula with positive denominator.",
+      "clause": "coefficient-degree-three",
+      "conclusion": "Five fractions and two rational expressions agree with the degree-three cases of Theorem One.",
+      "definitions": "Five values are explicit and the remaining natural parameters use the rational quotient for their interval.",
+      "dependencies": "The rational constants come from Theorem One and the degree-three column of Table Four.",
+      "hypotheses": "The preceding cases leave only inputs at least five for the conditional split at eight.",
+      "nonvacuity": "The rational denominators are positive throughout their respective intervals and each coefficient is defined.",
+      "quantifiers": "The clauses compute the leading coefficient for each natural window parameter at minimum degree three.",
+      "scope_and_credit": "The authors established this coefficient as the asymptotic main term and used it to define the error in their question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The degree-four quotient starts at three. At degree five the input zero has coefficient one third.",
+      "clause": "coefficients-degrees-four-and-five",
+      "conclusion": "Each case agrees with the main-term coefficient of Theorem One and Table Four.",
+      "definitions": "Degree four has three explicit fractions and one quotient. Degree five has one explicit fraction and one quotient.",
+      "dependencies": "The branch arithmetic is rational and the admissible degrees are supplied by the target quantifier.",
+      "hypotheses": "The pattern order sends inputs at least three to the variable degree-four branch and at least one to the variable degree-five branch.",
+      "nonvacuity": "The variable denominators are the parameter plus one and remain positive throughout their domains.",
+      "quantifiers": "The clauses compute the leading coefficient for every natural window parameter at each of degrees four and five.",
+      "scope_and_credit": "These are the authors’ leading coefficients for exact minimum degrees four and five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The order at the threshold is included, and the strictly positive shift excludes the zero shift.",
+      "clause": "tail-quantifiers",
+      "conclusion": "Each admissible pair admits its own natural threshold and strictly positive natural period if the proposition holds.",
+      "definitions": "Eventual periodicity is equality of the error at an order and its shift by the fixed period on the whole tail.",
+      "dependencies": "The tail uses the same fixed graph class and leading coefficient for the given pair at both orders.",
+      "hypotheses": "The exact minimum degree belongs to the three stated cases and the natural window parameter is unrestricted.",
+      "nonvacuity": "Every order on or above the threshold is included and the next clause requires witnesses at both orders.",
+      "quantifiers": "The threshold and period are chosen after the two parameters and before the universal quantifier over orders.",
+      "scope_and_credit": "This is the affirmative formulation of the second question of Problem Fifty-One for each admissible pair.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The rational casts keep the natural shift exact and allow the error to take negative values.",
+      "clause": "attained-minima-and-error-equality",
+      "conclusion": "The shifted minimum less its linear term equals the original minimum less its linear term, as displayed in the question.",
+      "definitions": "Each least-element statement gives membership and a lower bound for every feasible value. The errors are signed rational differences.",
+      "dependencies": "The equality uses both extremal value sets, the leading coefficient, and exact rational arithmetic.",
+      "hypotheses": "Degree, window parameter and coefficient are fixed at both orders. The shift is the positive period chosen for the pair.",
+      "nonvacuity": "Both IsLeast statements require membership at every tail order and rule out empty feasible classes at those orders.",
+      "quantifiers": "For every tail order the proposition requires two natural witnesses for the minima at the original and shifted orders.",
+      "scope_and_credit": "Problem Fifty-One supplies the question. The square-root estimate and the finite ranges of Proposition Forty-Nine give its context.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "91626ab76af9e200e54c2950a8ee19982bf3e258b0d2262ddbfb90541c93bccc",
+  "repository": "lean4human/L4H-20261212-034901-8B77-MaximalPlanarDegreeSpreadErrorEventualPeriodicity",
+  "reviewer_operation": "site-review-aPw2AcKl5a8NEhiWstigfNkEyeFj-OxVfmCGhHgr5VU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The wording of Problem Fifty-One was checked with the graph class and window definitions in Section One and all coefficient cases in Theorem One and Table Four. The target expresses the second question for every admissible pair, with an attained minimum at both orders, a fixed positive period and equality of signed errors throughout the tail. The boundedness question has its own record. Theorem One and Proposition Forty-Nine supply the background bounds and finite-order values.",
+  "source_digest": "efbcf83cd67af5c96528593a646133cb453619da85a7a91f7b3299aab53519c5",
+  "target_id": "proposition"
+}
